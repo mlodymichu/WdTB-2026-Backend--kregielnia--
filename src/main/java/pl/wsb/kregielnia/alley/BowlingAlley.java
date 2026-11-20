@@ -1,13 +1,10 @@
 package pl.wsb.kregielnia.alley.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import pl.wsb.kregielnia.reservation.entity.Reservation;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "bowling_alley")
@@ -30,6 +27,9 @@ public class BowlingAlley {
 
     @Column(name = "czy_dla_dzieci", nullable = false)
     private Boolean czyDlaDzieci;
+
+    @OneToMany(mappedBy = "bowlingAlley")
+    private List<Reservation> reservations = new ArrayList<>();
 
     protected BowlingAlley() {
     }
@@ -59,5 +59,9 @@ public class BowlingAlley {
 
     public Boolean getCzyDlaDzieci() {
         return czyDlaDzieci;
+    }
+
+    public List<Reservation> getReservations() {
+        return reservations;
     }
 }

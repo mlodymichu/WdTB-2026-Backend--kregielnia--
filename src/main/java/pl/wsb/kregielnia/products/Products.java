@@ -7,9 +7,13 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import pl.wsb.kregielnia.orders.entity.Orders;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "products")
@@ -35,6 +39,9 @@ public class Products {
 
     @Column(name = "dostepny", nullable = false)
     private Boolean dostepny;
+
+    @ManyToMany(mappedBy = "products")
+    private Set<Orders> orders = new HashSet<>();
 
     protected Products() {
     }
@@ -69,5 +76,9 @@ public class Products {
 
     public Boolean getDostepny() {
         return dostepny;
+    }
+
+    public Set<Orders> getOrders() {
+        return orders;
     }
 }

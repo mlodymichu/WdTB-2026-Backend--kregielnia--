@@ -5,10 +5,15 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import pl.wsb.kregielnia.alley.entity.BowlingAlley;
+import pl.wsb.kregielnia.clients.entity.Client;
 
 import java.time.LocalDateTime;
 
@@ -21,9 +26,6 @@ public class Reservation {
     @Column(name = "id_rezewacji")
     private Long idRezewacji;
 
-    @Column(name = "id_toru", nullable = false)
-    private Long idToru;
-
     @Column(name = "timestamp", nullable = false)
     private LocalDateTime timestamp;
 
@@ -34,35 +36,43 @@ public class Reservation {
     @Column(name = "status_rezerwacji", nullable = false, length = 30)
     private ReservationStatus statusRezerwacji;
 
-    @Column(name = "id_klienta", nullable = false)
-    private Long idKlienta;
-
     @Column(name = "id_zamowienia")
     private Long idZamowienia;
 
-    // --- TUTAJ DODAJEMY KLASĘ WBUDZOWANĄ ---
     @Embedded
     private ReservationPeriod reservationPeriod;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "bowling_alley_id", nullable = false)
+    private BowlingAlley bowlingAlley;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "clients_id", nullable = false)
+    private Client client;
 
     protected Reservation() {
     }
 
-    public Reservation(Long idToru, LocalDateTime timestamp, String daneKlienta, ReservationStatus statusRezerwacji, Long idKlienta, Long idZamowienia, ReservationPeriod reservationPeriod) {
-        this.idToru = idToru;
+    public Reservation(
+            LocalDateTime timestamp,
+            String daneKlienta,
+            ReservationStatus statusRezerwacji,
+            Long idZamowienia,
+            ReservationPeriod reservationPeriod,
+            BowlingAlley bowlingAlley,
+            Client client
+    ) {
         this.timestamp = timestamp;
         this.daneKlienta = daneKlienta;
         this.statusRezerwacji = statusRezerwacji;
-        this.idKlienta = idKlienta;
         this.idZamowienia = idZamowienia;
         this.reservationPeriod = reservationPeriod;
+        this.bowlingAlley = bowlingAlley;
+        this.client = client;
     }
 
     public Long getIdRezewacji() {
         return idRezewacji;
-    }
-
-    public Long getIdToru() {
-        return idToru;
     }
 
     public LocalDateTime getTimestamp() {
@@ -77,15 +87,19 @@ public class Reservation {
         return statusRezerwacji;
     }
 
-    public Long getIdKlienta() {
-        return idKlienta;
-    }
-
     public Long getIdZamowienia() {
         return idZamowienia;
     }
 
     public ReservationPeriod getReservationPeriod() {
         return reservationPeriod;
+    }
+
+    public BowlingAlley getBowlingAlley() {
+        return bowlingAlley;
+    }
+
+    public Client getClient() {
+        return client;
     }
 }

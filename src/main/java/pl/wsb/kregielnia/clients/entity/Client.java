@@ -1,11 +1,7 @@
 package pl.wsb.kregielnia.clients.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import pl.wsb.kregielnia.account.domain.UserAccount;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -33,6 +29,10 @@ public class Client {
 
     @Column(name = "znizka", precision = 5, scale = 2)
     private BigDecimal znizka;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id")
+    private UserAccount userAccount;
 
     protected Client() {
     }
@@ -67,5 +67,9 @@ public class Client {
 
     public BigDecimal getZnizka() {
         return znizka;
+    }
+
+    public UserAccount getUserAccount() {
+        return userAccount;
     }
 }

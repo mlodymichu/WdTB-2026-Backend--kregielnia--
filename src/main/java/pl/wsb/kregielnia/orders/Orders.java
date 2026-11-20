@@ -7,9 +7,15 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import pl.wsb.kregielnia.products.entity.Products;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "orders")
@@ -36,10 +42,24 @@ public class Orders {
     @Column(name = "uwagi", length = 255)
     private String uwagi;
 
+    @ManyToMany
+    @JoinTable(
+            name = "order_products",
+            joinColumns = @JoinColumn(name = "orders_id"),
+            inverseJoinColumns = @JoinColumn(name = "products_id")
+    )
+    private Set<Products> products = new HashSet<>();
+
     protected Orders() {
     }
 
-    public Orders(Long idProduktu, Integer iloscProduktu, OrderStatus statusZamowienia, LocalDateTime dataZamowienia, String uwagi) {
+    public Orders(
+            Long idProduktu,
+            Integer iloscProduktu,
+            OrderStatus statusZamowienia,
+            LocalDateTime dataZamowienia,
+            String uwagi
+    ) {
         this.idProduktu = idProduktu;
         this.iloscProduktu = iloscProduktu;
         this.statusZamowienia = statusZamowienia;
@@ -69,5 +89,9 @@ public class Orders {
 
     public String getUwagi() {
         return uwagi;
+    }
+
+    public Set<Products> getProducts() {
+        return products;
     }
 }

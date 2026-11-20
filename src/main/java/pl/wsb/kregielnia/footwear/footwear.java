@@ -4,10 +4,14 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import pl.wsb.kregielnia.reservation.entity.Reservation;
 
 @Entity
 @Table(name = "footwear")
@@ -25,20 +29,21 @@ public class footwear {
     @Column(name = "dostepnosc", nullable = false, length = 30)
     private ShoeStatus dostepnosc;
 
-    @Column(name = "id_rezerwacji")
-    private Long idRezerwacji;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_rezerwacji")
+    private Reservation reservation;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "plec", nullable = false, length = 20)
-    private ShoeGender plec; // Ostatnia kolumna określająca płeć
+    private ShoeGender plec;
 
     protected footwear() {
     }
 
-    public footwear(Double rozmiar, ShoeStatus dostepnosc, Long idRezerwacji, ShoeGender plec) {
+    public footwear(Double rozmiar, ShoeStatus dostepnosc, Reservation reservation, ShoeGender plec) {
         this.rozmiar = rozmiar;
         this.dostepnosc = dostepnosc;
-        this.idRezerwacji = idRezerwacji;
+        this.reservation = reservation;
         this.plec = plec;
     }
 
@@ -54,8 +59,8 @@ public class footwear {
         return dostepnosc;
     }
 
-    public Long getIdRezerwacji() {
-        return idRezerwacji;
+    public Reservation getReservation() {
+        return reservation;
     }
 
     public ShoeGender getPlec() {
