@@ -16,6 +16,9 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     List<Reservation> findByClient_Imie(String imie);
 
+    // P1: rezerwacje toru o podanej nazwie, od najwcześniejszego terminu
+    List<Reservation> findByBowlingAlley_NazwaToruOrderByTimestampAsc(String nazwaToru);
+
     @Query("""
             select r.bowlingAlley.numerAlejki as numerAlejki,
                    r.bowlingAlley.nazwaToru as nazwaToru,
