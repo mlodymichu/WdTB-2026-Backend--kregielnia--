@@ -1,7 +1,6 @@
 package pl.wsb.kregielnia.reservation.application;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.wsb.kregielnia.reservation.dto.AlleyLoadResponseDTO;
@@ -39,6 +38,6 @@ public class ReservationService {
     public ReservationResponseDTO findById(Long id) {
         return reservationRepository.findById(id)
                 .map(ReservationResponseDTO::from)
-                .orElseThrow(() -> new NoSuchElementException("Nie znaleziono rezerwacji o id=" + id));
+                .orElseThrow(() -> new ReservationNotFoundException(id));
     }
 }
