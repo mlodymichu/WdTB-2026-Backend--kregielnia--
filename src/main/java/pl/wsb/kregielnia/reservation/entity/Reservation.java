@@ -50,7 +50,7 @@ public class Reservation {
     @JoinColumn(name = "clients_id", nullable = false)
     private Client client;
 
-    protected Reservation() {
+    public Reservation() {
     }
 
     public Reservation(
@@ -86,6 +86,11 @@ public class Reservation {
     public ReservationStatus getStatusRezerwacji() {
         return statusRezerwacji;
     }
+
+    public void updateStatus(ReservationStatus status) {
+        this.statusRezerwacji = status;
+    }
+
 
     public Long getIdZamowienia() {
         return idZamowienia;
