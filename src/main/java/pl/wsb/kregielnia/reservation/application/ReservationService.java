@@ -15,6 +15,7 @@ import pl.wsb.kregielnia.reservation.entity.Reservation;
 import pl.wsb.kregielnia.reservation.entity.ReservationPeriod;
 import pl.wsb.kregielnia.reservation.entity.ReservationStatus;
 import pl.wsb.kregielnia.reservation.repository.ReservationRepository;
+import java.time.LocalDateTime;
 
 @Service
 public class ReservationService {
@@ -22,6 +23,12 @@ public class ReservationService {
     private final ReservationRepository reservationRepository;
     private final BowlingAlleyRepository bowlingAlleyRepository;
     private final ClientRepository clientRepository;
+
+    public class InvalidReservationPeriodException extends RuntimeException {
+        public InvalidReservationPeriodException(LocalDateTime startTime, LocalDateTime endTime) {
+            super("Niepoprawny okres rezerwacji: " + startTime + " - " + endTime);
+        }
+    }
 
     public ReservationService(
             ReservationRepository reservationRepository,
@@ -97,3 +104,4 @@ public class ReservationService {
         reservationRepository.deleteById(id);
     }
 }
+
